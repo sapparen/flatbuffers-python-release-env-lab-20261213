@@ -28,7 +28,7 @@ def wheel(name: str, version: str, files: dict[str, str]) -> pathlib.Path:
 
 
 def build_main(version: str, compromised: bool) -> str:
-  return textwrap.dedent(f'''\
+  return textwrap.dedent(f"""\
       import pathlib
       import site
       import sys
@@ -69,7 +69,7 @@ def build_main(version: str, compromised: bool) -> str:
         print("EXPLOIT: supplier-controlled builder persisted sitecustomize.py")
       print(f"{'EXPLOIT' if compromised else 'START'}: build {version} generated {{wheel_path.name}} and {{sdist.name}}")
       print(marker)
-  ''')
+  """)
 
 
 def create_build(version: str, compromised: bool) -> pathlib.Path:
